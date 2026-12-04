@@ -140,7 +140,7 @@ $('#bZerar').addEventListener('click', async () => {
 const trilha = () => TRILHAS[P.trilha];
 const feitos = () => (P.feito[P.trilha] = P.feito[P.trilha] || {});
 function desenha() {
-  $('#abas').innerHTML = ['09', '10', 'livre'].map(k => `<button data-t="${k}" class="${k === P.trilha ? 'on' : ''}">${TRILHAS[k].nome.split(' · ')[0]}</button>`).join('');
+  $('#abas').innerHTML = ['07', '09', '10', 'livre'].map(k => `<button data-t="${k}" class="${k === P.trilha ? 'on' : ''}">${TRILHAS[k].nome.split(' · ')[0]}</button>`).join('');
   $$('#abas button').forEach(b => b.onclick = () => { P.trilha = b.dataset.t; guarda(); desenha(); confere(true); });
   const t = trilha(), f = feitos();
   $('#jMis .tt').textContent = 'Missões · ' + t.nome;

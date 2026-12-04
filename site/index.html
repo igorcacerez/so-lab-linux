@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Laboratório Linux · Sistemas Operacionais</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%23300A24%22/%3E%3Cpath d=%22M3 4l4 4-4 4M8 12h5%22 stroke=%22white%22 stroke-width=%222%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/xterm.css"><link rel="stylesheet" href="estilo.css?v=2"></head>
+<body>
+<header id="topo">
+  <button id="ativ">Atividades</button>
+  <div id="relogio"></div>
+  <div id="bandeja"><span id="stLinux" title="Estado do Linux">Ligando</span>
+    <svg viewBox="0 0 16 16"><path d="M1 6a10 10 0 0 1 14 0M3.5 8.6a6.5 6.5 0 0 1 9 0M6 11.2a3 3 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="13.4" r="1" fill="currentColor"/></svg>
+    <svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 16 16"><path d="M8 2v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4.6 4.4a5 5 0 1 0 6.8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </div>
+</header>
+
+<nav id="dock">
+  <button class="app ativo" data-abre="jTerm" title="Terminal"><svg viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="34" rx="5" fill="#2B2B2B"/><rect x="4" y="7" width="40" height="7" rx="3" fill="#3F3F3F"/><path d="M12 22l6 5-6 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 33h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  <button class="app" data-abre="jMis" title="Missões"><svg viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="4" fill="#E95420"/><rect x="15" y="2.5" width="18" height="7" rx="2.5" fill="#fff"/><path d="M15 20l3 3 5-6M15 31l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 21h6M27 32h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <button class="app" data-abre="jRel" title="Relatório"><svg viewBox="0 0 48 48"><path d="M10 4h20l9 9v31H10z" fill="#F6F5F4"/><path d="M30 4v9h9" fill="#D5D0CC"/><path d="M16 22h16M16 28h16M16 34h10" stroke="#77216F" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <button class="app" data-abre="jAjuda" title="Ajuda"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#3584E4"/><path d="M18.5 19a5.6 5.6 0 1 1 8 5c-1.7.9-2.5 2-2.5 3.8V29" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="35" r="2" fill="#fff"/></svg></button>
+  <div class="sep"></div>
+  <button class="app" id="bTema" title="Modo projetor (terminal claro)"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#FFC53D"/><path d="M24 5a19 19 0 0 0 0 38z" fill="#2B2B2B"/></svg></button>
+</nav>
+
+<main id="mesa">
+  <section class="jan" id="jTerm">
+    <div class="barra"><span class="tt">aluno@srv-novabyte: ~</span><div class="bts"><button class="min" title="Minimizar"></button><button class="max" title="Maximizar"></button><button class="fec" title="Fechar"></button></div></div>
+    <div class="corpo"><div id="term"></div>
+      <div id="carga"><div class="cx">
+        <div class="logo"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#E95420" stroke-width="4"/><circle cx="32" cy="32" r="28" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="40 136" class="gira"/></svg></div>
+        <h2>Ligando o servidor Linux</h2><p id="cargaTxt">Baixando o sistema</p><div class="bar"><i id="cargaBar"></i></div>
+        <small>Debian GNU/Linux (a mesma base do Ubuntu) rodando de verdade dentro do navegador, sem instalar nada.</small>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="jan" id="jMis">
+    <div class="barra"><span class="tt">Missões</span><div class="bts"><button class="min"></button><button class="fec"></button></div></div>
+    <div class="corpo"><div id="abas"></div><p id="ctx"></p><div id="prog"><i></i></div><ol id="lista"></ol>
+      <button id="conferir" class="bt">Conferir missões</button><p class="obs">As missões são conferidas direto no Linux: o que vale é o que está no sistema.</p></div>
+  </section>
+
+  <section class="jan oculta" id="jRel">
+    <div class="barra"><span class="tt">Relatório</span><div class="bts"><button class="fec"></button></div></div>
+    <div class="corpo" id="relCorpo"></div>
+  </section>
+
+  <section class="jan oculta" id="jAjuda">
+    <div class="barra"><span class="tt">Ajuda</span><div class="bts"><button class="fec"></button></div></div>
+    <div class="corpo ajuda">
+      <h3>Isto é um Linux de verdade</h3>
+      <p>Um computador inteiro é emulado dentro do navegador. Tudo o que você fizer aqui fica só nesta aba: nada afeta o PC da escola.</p>
+      <h3>Atalhos</h3>
+      <table><tr><td><kbd>Tab</kbd></td><td>completa nomes de arquivos e comandos</td></tr><tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>comandos anteriores</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>interrompe o comando</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>limpa a tela</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>cola no terminal</td></tr></table>
+      <h3>Senhas</h3><p>Usuário <code>aluno</code>, senha <code>aluno</code>. Ao digitar uma senha nada aparece na tela: é normal no Linux.</p>
+      <h3>Progresso</h3><p>O progresso é salvo neste navegador a cada poucos minutos e quando você clica em <b>Salvar</b>. Para recomeçar do zero, use <b>Reiniciar laboratório</b>.</p>
+      <div class="linha"><button class="bt" id="bSalvar">Salvar agora</button><button class="bt sec" id="bZerar">Reiniciar laboratório</button></div>
+      <p class="cred">Emulador <a href="https://github.com/copy/v86" target="_blank" rel="noopener">v86</a> (BSD) e terminal <a href="https://github.com/xtermjs/xterm.js" target="_blank" rel="noopener">xterm.js</a> (MIT).</p>
+    </div>
+  </section>
+</main>
+<div id="modal"></div><div id="toast"></div>
+<script src="lib/xterm.js"></script><script src="lib/addon-fit.js"></script><script src="lib/libv86.js"></script>
+<script src="missoes.js?v=2"></script><script src="app.js?v=3"></script>
+</body></html>

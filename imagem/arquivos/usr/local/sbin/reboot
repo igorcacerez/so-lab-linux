@@ -1,0 +1,8 @@
+#!/bin/bash
+# No navegador nao existe "botao reset": o reboot reinicia o kernel por dentro (kexec)
+if [ "$(id -u)" -ne 0 ]; then echo "reboot: acesso negado (use sudo)"; exit 1; fi
+echo "Encerrando servicos e reiniciando o sistema..."
+kexec -l /vmlinuz --initrd=/initrd.img --reuse-cmdline || exit 1
+systemctl stop nginx ssh cron backup minerador 2>/dev/null
+sync
+exec kexec -e

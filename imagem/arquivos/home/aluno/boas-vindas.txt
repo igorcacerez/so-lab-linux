@@ -1,0 +1,3 @@
+Bem-vindo ao servidor da NovaByte.
+Aqui tudo e feito pelo terminal.
+Este e um Linux de verdade, rodando dentro do navegador.

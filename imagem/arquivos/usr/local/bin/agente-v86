@@ -1,0 +1,13 @@
+#!/bin/bash
+# canal invisivel (ttyS1) usado pela pagina para conferir as missoes
+printf "127.0.0.1 localhost
+127.0.1.1 srv-novabyte
+" > /etc/hosts; hostname srv-novabyte
+mkdir -p /var/lib/novabyte; echo $(date +%s) >> /var/lib/novabyte/boots
+stty -F /dev/ttyS1 raw -echo 115200
+exec 0</dev/ttyS1 1>/dev/ttyS1 2>/dev/null
+while IFS= read -r linha; do
+  id="${linha%%|*}"; cmd="${linha#*|}"
+  res=$(timeout 5 bash -c "$cmd" 2>/dev/null | head -c 4000 | base64 -w0)
+  printf '@@%s|%s@@\n' "$id" "$res"
+done

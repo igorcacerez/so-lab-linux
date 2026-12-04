@@ -1,0 +1,7 @@
+[Unit]
+Description=Agente de correcao do laboratorio
+[Service]
+ExecStart=/usr/local/bin/agente-v86
+Restart=always
+[Install]
+WantedBy=multi-user.target

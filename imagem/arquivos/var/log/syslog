@@ -1,0 +1,11 @@
+Dec  3 07:58:01 srv-novabyte systemd[1]: Started Daily apt download activities.
+Dec  3 08:02:13 srv-novabyte sshd[811]: Failed password for invalid user admin from 203.0.113.45 port 51422 ssh2
+Dec  3 08:02:40 srv-novabyte CRON[902]: (root) CMD (test -x /usr/sbin/anacron)
+Dec  3 08:05:40 srv-novabyte sshd[815]: Failed password for root from 203.0.113.45 port 51430 ssh2
+Dec  3 08:06:12 srv-novabyte kernel: [ 412.118] usb 1-1: new high-speed USB device number 3
+Dec  3 08:07:02 srv-novabyte backup.sh[1020]: ERROR: destino /srv/backup sem espaco
+Dec  3 08:09:51 srv-novabyte sshd[818]: Failed password for root from 203.0.113.45 port 51433 ssh2
+Dec  3 08:11:19 srv-novabyte systemd[1]: Starting Clean php session files...
+Dec  3 08:12:30 srv-novabyte sshd[903]: Accepted password for aluno from 10.0.0.23 port 50110 ssh2
+Dec  3 08:13:44 srv-novabyte sshd[821]: Failed password for root from 203.0.113.45 port 51440 ssh2
+Dec  3 08:15:00 srv-novabyte backup.sh[1088]: ERROR: destino /srv/backup sem espaco

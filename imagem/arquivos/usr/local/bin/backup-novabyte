@@ -1,0 +1,4 @@
+#!/bin/bash
+echo "Iniciando backup de /home para /srv/backup..."
+echo "ERRO: destino /srv/backup sem espaco (disco cheio)" >&2
+exit 1

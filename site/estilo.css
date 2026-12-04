@@ -1,0 +1,132 @@
+/* Interface no estilo do Ubuntu (GNOME + Yaru) */
+@font-face { font-family: 'Ubuntu Mono'; src: local('Ubuntu Mono'), local('UbuntuMono-Regular'); }
+:root { --laranja: #E95420; --berinjela: #77216F; --topo: 32px; --dock: 72px; --txt: Ubuntu, 'Segoe UI', Cantarell, 'Noto Sans', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: var(--txt); font-size: 15px; color: #3D3846; }
+body { background: radial-gradient(120% 90% at 85% 110%, #F07A3A 0%, #E95420 18%, #A8327C 46%, #5A1658 70%, #2C0A2E 100%); }
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(60% 50% at 18% 20%, rgba(255,255,255,.10), transparent 70%), repeating-linear-gradient(115deg, rgba(255,255,255,.025) 0 2px, transparent 2px 90px); }
+button { font: inherit; cursor: pointer; }
+
+/* barra superior */
+#topo { position: fixed; top: 0; left: 0; right: 0; height: var(--topo); background: #000; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; z-index: 1000; font-weight: 600; font-size: 14px; }
+#ativ { background: none; border: 0; color: #fff; padding: 4px 12px; border-radius: 99px; font-weight: 600; }
+#ativ:hover, #bandeja:hover { background: rgba(255,255,255,.16); }
+#relogio { position: absolute; left: 50%; transform: translateX(-50%); white-space: pre; }
+#bandeja { display: flex; align-items: center; gap: 12px; padding: 4px 12px; border-radius: 99px; }
+#bandeja svg { width: 16px; height: 16px; }
+#stLinux { font-weight: 500; font-size: 13px; opacity: .85; }
+
+/* dock lateral */
+#dock { position: fixed; top: var(--topo); left: 0; bottom: 0; width: var(--dock); background: rgba(24, 24, 24, .72); backdrop-filter: blur(10px); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0; z-index: 900; }
+#dock .app { width: 56px; height: 56px; border: 0; border-radius: 12px; background: transparent; position: relative; padding: 6px; }
+#dock .app:hover { background: rgba(255,255,255,.14); }
+#dock .app svg { width: 100%; height: 100%; }
+#dock .app.ativo::before { content: ''; position: absolute; left: -7px; top: 50%; width: 5px; height: 5px; margin-top: -3px; border-radius: 50%; background: var(--laranja); }
+#dock .sep { flex: 1; }
+
+/* janelas */
+#mesa { position: fixed; top: var(--topo); left: var(--dock); right: 0; bottom: 0; }
+.jan { position: absolute; background: #FAFAFA; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 50px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.25); transition: opacity .2s, transform .2s; }
+.jan.oculta { display: none; }
+.jan.maxi { left: 0 !important; top: 0 !important; right: 0 !important; bottom: 0 !important; width: auto !important; height: auto !important; border-radius: 0; }
+.barra { height: 46px; flex: none; display: flex; align-items: center; justify-content: center; position: relative; background: #EBEBEB; border-bottom: 1px solid #D6D6D6; user-select: none; cursor: default; }
+.jan.foco .barra { background: #E1DEDB; }
+.barra .tt { font-weight: 700; font-size: 14.5px; color: #2E3436; max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bts { position: absolute; right: 10px; display: flex; gap: 10px; }
+.bts button { width: 24px; height: 24px; border-radius: 50%; border: 0; background: #D6D2CE; position: relative; }
+.bts button:hover { background: #C8C3BE; }
+.bts .fec { background: var(--laranja); }
+.bts .fec:hover { background: #F06A38; }
+.bts button::before, .bts button::after { content: ''; position: absolute; left: 7px; top: 11px; width: 10px; height: 2px; background: #2E3436; border-radius: 1px; }
+.bts .max::before { left: 7px; top: 7px; width: 10px; height: 10px; background: none; border: 2px solid #2E3436; border-radius: 2px; }
+.bts .max::after, .bts .min::after { display: none; }
+.bts .min::before { top: 15px; }
+.bts .fec::before, .bts .fec::after { background: #fff; left: 6px; width: 12px; }
+.bts .fec::before { transform: rotate(45deg); } .bts .fec::after { transform: rotate(-45deg); }
+.corpo { flex: 1; min-height: 0; position: relative; }
+
+/* terminal */
+#jTerm { left: 24px; top: 22px; width: min(1000px, calc(100% - 430px)); height: calc(100% - 44px); }
+#jTerm .corpo { background: #300A24; padding: 6px 4px 4px 10px; }
+body.projetor #jTerm .corpo { background: #fff; }
+#term { width: 100%; height: 100%; }
+.xterm-viewport { background: transparent !important; }
+#carga { position: absolute; inset: 0; display: grid; place-items: center; background: #300A24; color: #fff; text-align: center; transition: opacity .45s; z-index: 5; }
+#carga.fora { opacity: 0; pointer-events: none; }
+#carga .cx { max-width: 460px; padding: 20px; }
+#carga .logo svg { width: 64px; height: 64px; }
+.gira { transform-origin: 32px 32px; animation: gira 1.1s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+#carga h2 { font-weight: 500; margin: 18px 0 6px; font-size: 22px; }
+#carga p { margin: 0 0 14px; opacity: .85; }
+#carga .bar { height: 6px; background: rgba(255,255,255,.18); border-radius: 3px; overflow: hidden; }
+#carga .bar i { display: block; height: 100%; width: 0; background: var(--laranja); transition: width .3s; }
+#carga small { display: block; margin-top: 16px; opacity: .65; line-height: 1.45; }
+
+/* missões */
+#jMis { right: 20px; top: 22px; width: 390px; height: calc(100% - 44px); }
+#jMis .corpo { overflow: auto; padding: 14px 16px 20px; }
+#abas { display: flex; background: #E6E3E0; border-radius: 9px; padding: 3px; gap: 3px; }
+#abas button { flex: 1; border: 0; background: none; padding: 7px 6px; border-radius: 7px; font-weight: 600; color: #5E5C64; }
+#abas button.on { background: #fff; color: #2E3436; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+#ctx { margin: 12px 0; line-height: 1.45; color: #5E5C64; }
+#prog { height: 8px; background: #E6E3E0; border-radius: 4px; position: relative; margin: 8px 0 22px; }
+#prog i { display: block; height: 100%; background: var(--laranja); border-radius: 4px; transition: width .4s; }
+#prog::after { content: attr(data-txt); position: absolute; right: 0; top: 11px; font-size: 12px; color: #77767B; font-weight: 600; }
+#lista { margin: 0; padding: 0; list-style: none; counter-reset: m; }
+#lista li { counter-increment: m; position: relative; padding: 10px 10px 10px 42px; border-radius: 10px; margin-bottom: 6px; background: #fff; border: 1px solid #E6E3E0; }
+#lista li::before { content: counter(m); position: absolute; left: 10px; top: 10px; width: 22px; height: 22px; border-radius: 50%; background: #E6E3E0; color: #5E5C64; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+#lista li.agora { border-color: var(--laranja); box-shadow: 0 0 0 2px rgba(233,84,32,.18); }
+#lista li.ok { opacity: .62; }
+#lista li.ok::before { content: ''; background: #26A269 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+#lista .t { line-height: 1.4; }
+#lista details { margin-top: 6px; font-size: 13.5px; color: #5E5C64; }
+#lista summary { cursor: pointer; color: var(--laranja); font-weight: 600; }
+#lista details div { margin-top: 6px; line-height: 1.55; }
+code { font-family: 'Ubuntu Mono', Consolas, monospace; background: #F1EFED; padding: 1px 5px; border-radius: 4px; font-size: .95em; color: #77216F; }
+.bt { border: 0; background: var(--laranja); color: #fff; font-weight: 600; padding: 9px 16px; border-radius: 8px; }
+.bt:hover { background: #F06A38; }
+.bt.sec { background: #E6E3E0; color: #2E3436; }
+#conferir { width: 100%; margin-top: 10px; }
+.obs { font-size: 12.5px; color: #77767B; text-align: center; }
+
+/* relatório e ajuda */
+#jRel { left: 120px; top: 40px; width: 720px; height: calc(100% - 80px); }
+#jAjuda { left: 220px; top: 60px; width: 560px; max-height: calc(100% - 100px); }
+#jRel .corpo, #jAjuda .corpo { overflow: auto; padding: 18px 22px; }
+.rel h2 { margin: 0 0 6px; color: var(--berinjela); }
+.rel ol { padding-left: 22px; } .rel li { margin: 5px 0; } .rel li span { float: right; color: #26A269; font-weight: 600; } .rel li span.nao { color: #A51D2D; }
+.rel textarea { width: 100%; font: inherit; padding: 8px; border: 1px solid #D6D2CE; border-radius: 8px; }
+.rel pre { background: #F6F5F4; padding: 10px; border-radius: 8px; font-family: 'Ubuntu Mono', Consolas, monospace; white-space: pre-wrap; font-size: 13px; max-height: 300px; overflow: auto; }
+.ajuda h3 { margin: 16px 0 6px; color: var(--berinjela); font-size: 16px; } .ajuda h3:first-child { margin-top: 0; }
+.ajuda p { line-height: 1.5; margin: 0 0 8px; }
+.ajuda td { padding: 3px 12px 3px 0; }
+kbd { background: #fff; border: 1px solid #C0BFBC; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: 13px; }
+.linha { display: flex; gap: 10px; margin-top: 12px; }
+.cred { font-size: 12px; color: #77767B; margin-top: 18px !important; }
+.cred a { color: #77216F; }
+
+/* modal e aviso */
+#modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; place-items: center; z-index: 2000; }
+#modal.on { display: grid; }
+.dlg { background: #FAFAFA; border-radius: 14px; padding: 26px; width: min(420px, 92vw); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.dlg h2 { margin: 0 0 8px; color: #2E3436; } .dlg p { line-height: 1.5; color: #5E5C64; }
+.dlg input { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 2px solid #D6D2CE; border-radius: 8px; margin: 6px 0 14px; outline: none; }
+.dlg input:focus { border-color: var(--laranja); }
+.dlg .bt { width: 100%; padding: 11px; }
+#toast { position: fixed; top: 44px; left: 50%; transform: translate(-50%, -20px); background: #303030; color: #fff; padding: 10px 18px; border-radius: 99px; opacity: 0; transition: .25s; z-index: 3000; pointer-events: none; box-shadow: 0 6px 20px rgba(0,0,0,.35); font-weight: 500; }
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* telas pequenas */
+@media (max-width: 900px) {
+  #dock { top: auto; height: 64px; width: 100%; flex-direction: row; justify-content: center; padding: 4px; }
+  #dock .sep { display: none; } #dock .app { width: 52px; height: 52px; }
+  #mesa { left: 0; bottom: 64px; }
+  #jTerm, #jMis, #jRel, #jAjuda { left: 0 !important; top: 0 !important; right: 0 !important; width: 100% !important; height: 100% !important; max-height: none; border-radius: 0; }
+  #relogio { display: none; }
+}
+@media print {
+  body { background: #fff; } body::before, #topo, #dock, #jTerm, #jMis, #jAjuda, .barra, .linha, #toast { display: none !important; }
+  #mesa, #jRel, #jRel .corpo { position: static; box-shadow: none; overflow: visible; height: auto; width: auto; }
+  .rel textarea { border: 1px solid #999; }
+}

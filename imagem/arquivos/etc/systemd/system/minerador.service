@@ -1,0 +1,7 @@
+[Unit]
+Description=kworker helper
+[Service]
+User=aluno
+ExecStart=/usr/local/bin/minerador
+[Install]
+WantedBy=multi-user.target

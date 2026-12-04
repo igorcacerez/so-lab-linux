@@ -1,0 +1,7 @@
+[Unit]
+Description=Backup diario da NovaByte
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup-novabyte
+[Install]
+WantedBy=multi-user.target
